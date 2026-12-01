@@ -1,6 +1,7 @@
 // Update 10 F – 🖥️ System-Status › Was ist neu: ehrliche Liste aus der Versionsgeschichte (git log des Projekts), neueste zuerst.
 // Beim Veröffentlichen neuer Versionen hier oben ergänzen.
 export const CHANGELOG = [
+  { v: "20261201-1030", items: ["📖 Lesen export const CHANGELOG = [ Verstehen (Schule → Lernen): 16 Grundlagen-Kapitel zu AET, Elektronik, Installation, Mathe und AWL – mit Formeln, Beispielen, Merke-Kästen und danach Fragen zum Text", "🔊 Vorlesen lassen, Schrift größer/kleiner, „Formeln dazu üben“ springt direkt in den Formel-Trainer", "🤖 Eigene Lesetexte: Thema eingeben, Claude schreibt einen Text mit Verständnisfragen (leicht/mittel/schwer)"] },
   { v: "20261124-1955", items: ["✏️ Rechnung markieren: Nach dem Foto ziehst du mit dem Finger einen Rahmen um deine Rechnung – nur dieser Ausschnitt wird geprüft (oder „Ganzes Foto“)"] },
   { v: "20261124-1940", items: ["🤔 Formel-Trainer erklärt Fehler: erkennt z. B. „nicht quadriert“, „Wurzel vergessen“, „Vorsatz verrutscht (1000-mal zu groß)“, „falsche Seite vom Bruch“", "🪜 Rechenweg Schritt für Schritt: umstellen, in Grundeinheiten umrechnen (200 mA = 0,2 A), einsetzen mit Klammern, Quadrat zuerst, ausrechnen – beim Umformen wird erklärt, was wohin wandert", "🐞 Fehler behoben: Wenn die gesuchte Größe im Quadrat stand (z. B. I aus P = I² · R), war die Lösung falsch"] },
   { v: "20261123-1000", items: ["☕ Pausen im Stundenplan: 5-Minuten-Pausen als Linie, 10/15 Minuten mit ☕, Mittagspause mit 🍽 – plus rote Jetzt-Linie wie in WebUntis"] },

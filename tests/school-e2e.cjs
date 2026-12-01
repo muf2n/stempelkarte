@@ -76,7 +76,7 @@ async function newPage(browser, { scheme = "light", viewport = { width: 390, hei
     const body = chatReqs[chatReqs.length - 1].body;
     const last = body.messages[body.messages.length - 1].content;
     const pm = body.mode === "pruefen" && /≈ ([\d.,\u202f\u00a0 ]+?) ?([^\s\d]*)\s*$/m.exec(last);
-    const reply = body.mode === "pruefen" ? JSON.stringify(pm ? { result: pm[1].trim(), unit: pm[2], readable: true, steps_ok: true, feedback: "Sauber umgestellt!", fehler: [] } : { result: "", readable: false }) : body.mode === "uebung" ? PR_REPLY : body.mode === "mindmap" ? MM_REPLY : body.mode === "stundenplan" ? PLAN_REPLY : /Lernplaner/.test(last) ? AI_REPLY : "Hallo **Welt**\n- Punkt eins";
+    const reply = body.mode === "lesen" ? RD_REPLY : body.mode === "pruefen" ? JSON.stringify(pm ? { result: pm[1].trim(), unit: pm[2], readable: true, steps_ok: true, feedback: "Sauber umgestellt!", fehler: [] } : { result: "", readable: false }) : body.mode === "uebung" ? PR_REPLY : body.mode === "mindmap" ? MM_REPLY : body.mode === "stundenplan" ? PLAN_REPLY : /Lernplaner/.test(last) ? AI_REPLY : "Hallo **Welt**\n- Punkt eins";
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ reply, actions: [], usage: { usd: 0.12, capUsd: 5 } }) });
   });
   await ctx.addInitScript(({ seed, hook }) => {
@@ -108,6 +108,7 @@ const PR_REPLY = JSON.stringify({ title: "Aliquote Sonderzahlungen", tasks: [
   { q: "LE 1.120 €, 18 Wochen?", calc: "1120*18/52", answer: 390, unit: "€", steps: ["1120 × 18 / 52"] },
   { q: "Wofür steht UZ?", choices: ["Urlaubszuschuss", "Überstundenzuschlag", "Unterhalt"], answer: 0, steps: ["UZ = Urlaubszuschuss"] },
 ] });
+const RD_REPLY = JSON.stringify({ title: "Der Elektromotor", paras: ["Ein Elektromotor wandelt elektrische Energie in Bewegung um.", "Dabei wirkt eine Kraft auf stromdurchflossene Leiter im Magnetfeld."], merke: "Strom + Magnetfeld = Kraft.", questions: [{ q: "Was wandelt ein Elektromotor um?", choices: ["Elektrische Energie in Bewegung", "Wärme in Strom", "Licht in Strom"], answer: 0, why: "Steht im 1. Absatz." }, { q: "Worauf wirkt die Kraft?", choices: ["Auf stromdurchflossene Leiter im Magnetfeld", "Auf die Isolierung", "Auf das Gehäuse"], answer: 0, why: "2. Absatz." }] });
 const tab = (page, id) => page.click(`.ss-tabs [data-tab="${id}"]`);
 const shot = async (page, name) => { await page.waitForTimeout(500); return page.screenshot({ path: path.join(OUT, name), fullPage: true }); };
 
@@ -174,6 +175,32 @@ const shot = async (page, name) => { await page.waitForTimeout(500); return page
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
     ok(/⚡ AET/.test(await page.textContent(".pr-card")), "Übungen nach Abschnitt gruppiert");
     await page.screenshot({ path: path.join(OUT, "ueben-karte.png"), fullPage: true });
+    await ctx.close();
+  }
+
+  console.log("Lesen & Verstehen");
+  {
+    const { ctx, page, chatReqs } = await newPage(browser, {}, errors);
+    await tab(page, "lernen"); await page.waitForSelector("[data-rd=ohm]");
+    ok(/0\/\d+/.test(await page.textContent(".rd-card .ss-count")), "Lesen-Karte mit Fortschritt");
+    await page.click("[data-rd=ohm]"); await page.waitForSelector(".rd-text");
+    const txt = await page.textContent(".rd-text");
+    ok(/Georg Simon Ohm/.test(txt) && /U = R · I/.test(txt) && /Beispiel/.test(txt) && /Merke/.test(txt), "Kapitel mit Text, Formel, Beispiel, Merke");
+    await page.click("[data-x=bigger]"); ok(Number(await page.$eval(".rd", (e) => getComputedStyle(e).getPropertyValue("--rd"))) > 1, "Schrift größer");
+    await page.screenshot({ path: path.join(OUT, "lesen-kapitel.png") });
+    await page.click("[data-x=quiz]"); await page.waitForSelector(".rd-quiz .pr-ch");
+    for (let k = 0; k < 3; k++) { await page.click(".rd-quiz .pr-ch[data-ch='0']"); await page.waitForSelector("[data-x=nextq]"); if (k === 0) ok(/Strom und Spannung/.test(await page.textContent(".rd-quiz .pr-fb")), "Begründung zur Antwort"); await page.click("[data-x=nextq]"); }
+    await page.waitForSelector(".rd-quiz .pr-score"); ok(/3\/3/.test(await page.textContent(".rd-quiz .pr-score")), "Fragen zum Text: 3/3");
+    await page.screenshot({ path: path.join(OUT, "lesen-fragen.png") });
+    await page.click("[data-x=practice]"); await page.waitForSelector(".ft-run .pr-q");
+    ok(/Ohmsches/.test(await page.textContent(".ft-run .pr-q")) || (await page.$$(".ft-run .pr-ch")).length > 0, "Danach passende Formeln üben");
+    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+    ok(/1\/\d+/.test(await page.textContent(".rd-card .ss-count")) && await page.isVisible("[data-rd=ohm].read"), "Kapitel als gelesen markiert");
+    await page.click("[data-rd-new]"); await page.fill("#rd-t", "Elektromotor"); await page.click("#rd-go");
+    await page.waitForSelector(".rd-text"); ok(chatReqs.some((r) => r.body.mode === "lesen"), "Claude im Modus lesen");
+    ok(/Elektromotor wandelt/.test(await page.textContent(".rd-text")) && /Merke/.test(await page.textContent(".rd-text")), "Eigener Lesetext angezeigt");
+    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+    ok(/Der Elektromotor/.test(await page.textContent(".rd-card")), "Lesetext gespeichert");
     await ctx.close();
   }
 

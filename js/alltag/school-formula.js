@@ -47,8 +47,10 @@ function setup(S) {
     } });
 }
 
-function run(S) {
-  const ui = S.ctx.ui, st = load();
+/** Von außen (z. B. nach einem Lesetext): Runde nur mit bestimmten Formeln, ohne die gespeicherte Auswahl zu ändern */
+export function runWith(S, ids) { run(S, { ids, mode: "mix", n: 10 }); }
+function run(S, over = null) {
+  const ui = S.ctx.ui, st = over ? { ...load(), ...over } : load();
   if (!st.ids.length) { setup(S); return; }
   let i = 0, right = 0, streak = 0, best = st.best || 0, task = null, done = false;
   ui.openSheet({ title: "🎲 Formel-Trainer", bodyHTML: `<div class="pr-run ft-run" data-ft-run></div>`,

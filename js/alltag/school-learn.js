@@ -7,6 +7,7 @@ import {
 } from "./school-core.js";
 import { examTitle } from "./school-exams.js";
 import { practiceCardHTML, wirePractice } from "./school-practice.js";
+import { readCardHTML, wireRead } from "./school-read.js";
 import { formulaCardHTML, wireFormula } from "./school-formula.js";
 
 /* ---------- Timer-Kern ---------- */
@@ -276,6 +277,7 @@ export function renderLearn(body, S) {
   const maxW = Math.max(1, ...st.bySubject.map((x) => x.week));
   const hasPlan = (S.data.plan || []).length > 0;
   body.innerHTML = `<div class="ss-grid ss-grid-learn">
+    ${readCardHTML(S)}
     ${practiceCardHTML(S)}
     ${formulaCardHTML()}
     ${pomoCardHTML(S)}
@@ -313,5 +315,6 @@ export function renderLearn(body, S) {
   body.querySelectorAll("[data-act=go-exams]").forEach((b) => b.addEventListener("click", () => S.go("pruefungen")));
   wirePlan(body, S);
   wirePractice(body, S);
+  wireRead(body, S);
   wireFormula(body, S);
 }
