@@ -304,6 +304,19 @@ export const CHAPTERS = [
     ] },
 ];
 
+/** Zusatzfragen für Probetests (z. B. Testvorbereitung), je Abschnitt */
+export const EXTRA_Q = {
+  pb: [
+    ["Wer trägt die Internatskosten bei einer lehrgangsmäßigen Berufsschule?", ["Der Lehrberechtigte", "Der Lehrling", "Die Eltern", "Die Berufsschule"], 0, "§ 9 BAG: Der Lehrberechtigte – er kann sie sich von der Lehrlingsstelle ersetzen lassen."],
+    ["Welche ist eine Pflicht des LEHRLINGS (§ 10 BAG)?", ["Bei Krankheit den Betrieb ohne Verzug verständigen", "Die Prüfungstaxe für die LAP bezahlen", "Die Eltern über Vorkommnisse informieren", "Für die Berufsschule freistellen"], 0, "Die anderen drei sind Pflichten des Lehrberechtigten (§ 9)."],
+    ["Was muss der Lehrling mit dem Berufsschulzeugnis machen?", ["Es unverzüglich dem Lehrberechtigten vorlegen", "Nichts, es gehört nur ihm", "Es nur auf Nachfrage zeigen", "Es an die Lehrlingsstelle schicken"], 0, "§ 10 BAG: Zeugnis sofort vorlegen; Hefte und Schularbeiten auf Verlangen."],
+    ["Welcher Grund berechtigt den LEHRBERECHTIGTEN zur vorzeitigen Auflösung?", ["Der Lehrling verlässt unbefugt den Lehrplatz", "Der Betrieb zieht in eine andere Gemeinde", "Der Lehrling gibt den Lehrberuf auf", "Die Arbeit schadet der Gesundheit des Lehrlings"], 0, "§ 15 Abs. 3. Die anderen sind Gründe für den Lehrling (Abs. 4)."],
+    ["Was gehört NICHT zu den Pflichten des Lehrberechtigten?", ["Betriebsgeheimnisse wahren", "Keine Arbeiten geben, die die Kräfte des Lehrlings übersteigen", "Den Lehrling vor Misshandlung durch andere schützen", "Für die Lehrabschlussprüfung freistellen"], 0, "Betriebsgeheimnisse wahren muss der Lehrling (§ 10). Die anderen stehen in § 9."],
+    ["Was gilt, wenn der Lehrling in den ersten 3 Monaten eine lehrgangsmäßige Berufsschule besucht?", ["Probezeit = die ersten 6 Wochen im Lehrbetrieb", "Es gibt keine Probezeit", "Die Probezeit verlängert sich auf 6 Monate", "Nur der Lehrling darf auflösen"], 0, "§ 15 Abs. 1: dann gelten die ersten sechs Wochen der Ausbildung im Betrieb."],
+    ["Welcher Grund berechtigt den LEHRLING zur vorzeitigen Auflösung?", ["Der Betrieb zieht dauerhaft in eine andere Gemeinde und der Weg ist unzumutbar", "Er hat Betriebsgeheimnisse verraten", "Er war mehr als einen Monat in Haft", "Er hat einen ausbildungsschädlichen Nebenjob"], 0, "§ 15 Abs. 4 lit. e. Die anderen sind Gründe für den Lehrberechtigten."],
+  ],
+};
+
 export const SECTIONS_READ = [
   { id: "aet", e: "⚡", name: "AET" }, { id: "elektronik", e: "🔌", name: "Elektronik" },
   { id: "install", e: "🏠", name: "Installation" }, { id: "mathe", e: "📐", name: "Mathe" }, { id: "awl", e: "💶", name: "AWL" }, { id: "pb", e: "🏛️", name: "Politische Bildung" },

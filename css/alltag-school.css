@@ -668,3 +668,5 @@ html.pm-open, html.pm-open body { overflow: hidden; }
 .kg-tx { display: grid; gap: 3px; } .kg-tx small { opacity: .75; }
 .kg-bar { display: block; height: 6px; border-radius: 99px; background: rgba(127,127,127,.2); overflow: hidden; } .kg-bar i { display: block; height: 100%; background: var(--accent, #0e8a8a); }
 .kg-act { gap: 8px; } .kg-act .btn { width: auto; }
+.rd-sechead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rd-test { width: auto; flex: none; }

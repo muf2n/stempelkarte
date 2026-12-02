@@ -196,6 +196,13 @@ const shot = async (page, name) => { await page.waitForTimeout(500); return page
     ok(/Ohmsches/.test(await page.textContent(".ft-run .pr-q")) || (await page.$$(".ft-run .pr-ch")).length > 0, "Danach passende Formeln üben");
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
     ok(/1\/\d+/.test(await page.textContent(".rd-card .ss-count")) && await page.isVisible("[data-rd=ohm].read"), "Kapitel als gelesen markiert");
+    await page.click("[data-rd-test=pb]"); await page.waitForSelector(".rd-quiz .pr-ch");
+    const n = Number((/Frage 1\/(\d+)/.exec(await page.textContent(".rd-quiz .pr-prog")) || [])[1]);
+    ok(n >= 12, `Probetest Politische Bildung mit ${n} gemischten Fragen`);
+    for (let k = 0; k < n; k++) { await page.click(".rd-quiz .pr-ch[data-ch='0']"); await page.click("[data-x=nextq]"); }
+    await page.waitForSelector(".rd-quiz .pr-score"); ok(new RegExp(`${n}/${n}`).test(await page.textContent(".rd-quiz .pr-score")), "Probetest ausgewertet");
+    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+    ok(/best \d+\/\d+/.test(await page.textContent("[data-rd-test=pb]")), "Bestes Probetest-Ergebnis gespeichert");
     await page.click("[data-rd-new]"); await page.fill("#rd-t", "Elektromotor"); await page.click("#rd-go");
     await page.waitForSelector(".rd-text"); ok(chatReqs.some((r) => r.body.mode === "lesen"), "Claude im Modus lesen");
     ok(/Elektromotor wandelt/.test(await page.textContent(".rd-text")) && /Merke/.test(await page.textContent(".rd-text")), "Eigener Lesetext angezeigt");

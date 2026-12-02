@@ -17,3 +17,10 @@ test("Lerntexte: vollständig, Fragen gültig, Formel-Verweise existieren", () =
   let p = L.markRead({}, "ohm", 2, 3); p = L.markRead(p, "ohm", 1, 3); L.saveProgress(p, store);
   assert.deepEqual([L.loadProgress(store).ohm.best, L.loadProgress(store).ohm.last], [2, 1]);
 });
+
+test("Probetest-Zusatzfragen gültig", () => {
+  for (const [sec, qs] of Object.entries(L.EXTRA_Q)) {
+    assert.ok(L.SECTIONS_READ.some((s) => s.id === sec));
+    for (const [q, ch, a, why] of qs) assert.ok(q && ch.length >= 2 && a >= 0 && a < ch.length && why, q);
+  }
+});

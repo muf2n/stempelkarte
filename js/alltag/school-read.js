@@ -15,7 +15,7 @@ export function readCardHTML(S) {
   return `<section class="card ss-card rd-card"><h3 class="ss-h">📖 Lesen & Verstehen <span class="ss-count">${done}/${L.CHAPTERS.length}</span></h3>
     <p class="note">Grundlagen in Ruhe durchlesen – danach Fragen zum Text. Mit 🔊 kannst du dir alles vorlesen lassen.</p>
     <div class="pr-bar rd-bar" aria-label="${done} von ${L.CHAPTERS.length} Kapiteln gelesen"><i style="width:${(done / L.CHAPTERS.length) * 100}%"></i></div>
-    ${L.SECTIONS_READ.map((s) => `<div class="pr-group"><div class="lbl ss-sub">${s.e} ${esc(s.name)}</div><ul class="ss-list rd-list">${L.CHAPTERS.filter((c) => c.sec === s.id).map((c) => {
+    ${L.SECTIONS_READ.map((s) => `<div class="pr-group"><div class="rd-sechead"><div class="lbl ss-sub">${s.e} ${esc(s.name)}</div><button type="button" class="btn sm rd-test" data-rd-test="${s.id}">🎯 Probetest${p["test:" + s.id] && p["test:" + s.id].total ? ` · best ${p["test:" + s.id].best}/${p["test:" + s.id].total}` : ""}</button></div><ul class="ss-list rd-list">${L.CHAPTERS.filter((c) => c.sec === s.id).map((c) => {
       const st = p[c.id];
       return `<li><button type="button" class="pr-set rd-ch${st && st.read ? " read" : ""}" data-rd="${c.id}"><span class="rd-ic" aria-hidden="true">${st && st.read ? "✓" : "📄"}</span>
         <span class="pr-tx"><b>${esc(c.t)}</b><small>${L.readMinutes(c)} min lesen · ${c.q.length} Fragen${st && st.total ? ` · ${st.best}/${st.total} richtig` : ""}</small></span><span class="pr-go" aria-hidden="true">›</span></button></li>`;
@@ -29,6 +29,7 @@ export function readCardHTML(S) {
 export function wireRead(root, S) {
   root.querySelectorAll("[data-rd]").forEach((b) => b.addEventListener("click", () => openChapter(S, b.dataset.rd)));
   root.querySelectorAll("[data-rd-own]").forEach((b) => b.addEventListener("click", () => { const r = (S.data.reading || []).find((x) => x.id === b.dataset.rdOwn); if (r) openOwn(S, r); }));
+  root.querySelectorAll("[data-rd-test]").forEach((b) => b.addEventListener("click", () => openTest(S, b.dataset.rdTest)));
   root.querySelectorAll("[data-rd-new]").forEach((b) => b.addEventListener("click", () => newText(S)));
 }
 
@@ -116,6 +117,23 @@ function openChapter(S, id) {
     onDone: (right, total) => { L.saveProgress(L.markRead(L.loadProgress(), c.id, right, total)); if (S.rerender) S.rerender(); },
     next: nx ? () => openChapter(S, nx.id) : null,
   });
+}
+
+/* ---------- 🎯 Probetest je Fach: alle Fragen gemischt, wie ein Test ---------- */
+export function testQuestions(sec, rnd = Math.random) {
+  const all = [...L.CHAPTERS.filter((c) => c.sec === sec).flatMap((c) => c.q), ...(L.EXTRA_Q[sec] || [])];
+  const seen = new Set(), uniq = all.filter(([q]) => (seen.has(q) ? false : seen.add(q)));
+  for (let i = uniq.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [uniq[i], uniq[j]] = [uniq[j], uniq[i]]; }
+  return uniq.slice(0, 15);
+}
+function openTest(S, sec) {
+  const s = L.SECTIONS_READ.find((x) => x.id === sec), qs = testQuestions(sec);
+  reader(S, {
+    title: `Probetest ${s.name}`, bodyHTML: `<p>🎯 <b>${qs.length} Fragen</b> aus allen ${esc(s.name)}-Kapiteln, gemischt wie in einem echten Test. Nach jeder Frage siehst du die Begründung.</p><p class="rd-meta">Tipp: Erst die Kapitel lesen, dann den Probetest – so oft, bis du alles richtig hast.</p>`,
+    speakText: `Probetest ${s.name}`, questions: qs,
+    onDone: (right, total) => { const p = L.loadProgress(), k = "test:" + sec, o = p[k] || {}; L.saveProgress({ ...p, [k]: { last: right, total, best: Math.max(o.best || 0, right), at: Date.now() } }); if (S.rerender) S.rerender(); },
+  });
+  setTimeout(() => { const b = document.querySelector(".rd [data-x=quiz]"); if (b) { b.textContent = `🎯 Probetest starten (${qs.length} Fragen)`; b.click(); } }, 60);
 }
 
 /* ---------- Eigene Lesetexte (Claude) ---------- */
