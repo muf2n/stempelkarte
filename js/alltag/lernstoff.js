@@ -251,11 +251,62 @@ export const CHAPTERS = [
       ["Was bedeutet „aliquot“?", ["Anteilig – nur für die gearbeitete Zeit", "Doppelt", "Steuerfrei"], 0, "Man bekommt den Anteil, der der Beschäftigungszeit entspricht."],
       ["Wofür stehen UZ und WR?", ["Urlaubszuschuss und Weihnachtsremuneration", "Unfallzuschlag und Wochenrate", "Überstundenzuschlag und Werkzeugrente"], 0, "Die beiden Sonderzahlungen („13. und 14.“)."],
     ] },
+  /* ================= Politische Bildung ================= */
+  { id: "duale-ausbildung", sec: "pb", t: "Duale Ausbildung: Lehrling in der Berufsschule", min: 3, ft: [],
+    b: [
+      ["p", "Die Lehre in Österreich heißt „duale Ausbildung“, weil sie an ZWEI Lernorten stattfindet: im Lehrbetrieb und in der Berufsschule."],
+      ["list", ["Lehrbetrieb: ca. 80 % der Ausbildungszeit – Praxis, Arbeiten am echten Auftrag", "Berufsschule: ca. 20 % – Allgemeinbildung (z. B. Politische Bildung, Deutsch) und Fachtheorie", "Am Ende: Lehrabschlussprüfung (LAP)"]],
+      ["h", "Berufsschulpflicht"],
+      ["p", "Wer einen Lehrvertrag hat, MUSS die Berufsschule besuchen. Sie dauert je nach Lehrberuf meist drei Jahre. Den Lehrling zur Berufsschule anmelden muss der Lehrbetrieb."],
+      ["list", ["Ganzjährig: mindestens 1 ganzer oder 2 halbe Schultage pro Woche", "Lehrgangsmäßig: geblockt, meist ca. 10 Wochen am Stück (z. B. LBS Voitsberg)", "Saisonmäßig: geblockt auf eine bestimmte Jahreszeit"]],
+      ["tip", "Berufsschulzeit ist Arbeitszeit – das Lehrlingseinkommen läuft während der Schule normal weiter."],
+      ["p", "Die Kosten für das Internat (Schülerheim) bei lehrgangsmäßiger Berufsschule trägt der Lehrberechtigte – er kann sie sich bei der Lehrlingsstelle ersetzen lassen."],
+    ],
+    q: [
+      ["Warum heißt die Lehre „duale“ Ausbildung?", ["Weil an zwei Orten gelernt wird: Betrieb und Berufsschule", "Weil sie zwei Jahre dauert", "Weil es zwei Prüfungen gibt"], 0, "Dual = zweifach: Lehrbetrieb und Berufsschule."],
+      ["Wie viel der Ausbildungszeit ist ungefähr Berufsschule?", ["ca. 20 %", "ca. 50 %", "ca. 80 %"], 0, "Rund 80 % Betrieb, 20 % Berufsschule."],
+      ["Wer trägt die Internatskosten bei lehrgangsmäßiger Berufsschule?", ["Der Lehrberechtigte", "Der Lehrling", "Die Eltern"], 0, "§ 9 BAG – er kann sie sich von der Lehrlingsstelle ersetzen lassen."],
+    ] },
+  { id: "bag-pflichten", sec: "pb", t: "BAG: Pflichten von Lehrling und Lehrberechtigtem", min: 4, ft: [],
+    b: [
+      ["p", "Das Berufsausbildungsgesetz (BAG) regelt die Lehre. In § 9 stehen die Pflichten des Lehrberechtigten (Chef/Lehrbetrieb), in § 10 die Pflichten des Lehrlings."],
+      ["h", "Pflichten des Lehrberechtigten (§ 9)"],
+      ["list", ["Für die Ausbildung sorgen – selbst oder durch einen Ausbilder, nach den Ausbildungsvorschriften", "Nur Arbeiten geben, die zur Ausbildung gehören und die Kräfte des Lehrlings nicht übersteigen", "Zu ordentlicher Arbeit anleiten, Vorbild sein; keine Misshandlung oder körperliche Züchtigung – und davor auch durch andere schützen", "Bei minderjährigen Lehrlingen die Eltern über wichtige Vorkommnisse informieren", "Für die Berufsschule freistellen, zum Schulbesuch anhalten, Internatskosten tragen", "Für die Lehrabschlussprüfung freistellen und die Prüfungstaxe beim ersten Antritt ersetzen"]],
+      ["h", "Pflichten des Lehrlings (§ 10)"],
+      ["list", ["Sich bemühen, den Beruf zu lernen", "Übertragene Arbeiten gewissenhaft erledigen", "Sich dem Betrieb entsprechend verhalten", "Betriebs- und Geschäftsgeheimnisse wahren", "Werkzeug, Material und Geräte pfleglich behandeln", "Bei Krankheit oder Verhinderung den Betrieb SOFORT („ohne Verzug“) verständigen", "Das Berufsschulzeugnis sofort vorlegen, auf Verlangen auch Hefte und Schularbeiten"]],
+      ["tip", "Merkhilfe Lehrling: LERNEN – ARBEITEN – BENEHMEN – SCHWEIGEN – PFLEGEN – MELDEN – ZEUGNIS ZEIGEN."],
+    ],
+    q: [
+      ["Was muss ein Lehrling bei Krankheit tun?", ["Den Betrieb ohne Verzug verständigen", "Erst nach drei Tagen Bescheid geben", "Nur der Berufsschule Bescheid geben"], 0, "§ 10: ohne Verzug selbst oder durch andere verständigen."],
+      ["Welche Arbeiten darf der Lehrberechtigte dem Lehrling geben?", ["Nur solche, die zur Ausbildung gehören und ihn nicht überfordern", "Alle Arbeiten im Betrieb", "Nur Hilfsarbeiten"], 0, "§ 9 Abs. 2."],
+      ["Was gehört zu den Pflichten des Lehrlings?", ["Betriebsgeheimnisse wahren", "Die Prüfungstaxe zahlen", "Die Internatskosten tragen"], 0, "Prüfungstaxe (erster Antritt) und Internat zahlt der Lehrberechtigte."],
+    ] },
+  { id: "bag-aufloesung", sec: "pb", t: "BAG: Vorzeitige Auflösung des Lehrverhältnisses", min: 5, ft: [],
+    b: [
+      ["p", "Normalerweise endet die Lehre mit Ablauf der Lehrzeit. „Vorzeitig“ auflösen heißt: früher beenden. Das regelt § 15 BAG."],
+      ["h", "Probezeit"],
+      ["p", "In den ersten 3 Monaten können beide Seiten JEDERZEIT ohne Grund auflösen. Bei lehrgangsmäßiger Berufsschule in dieser Zeit: die ersten 6 Wochen im Lehrbetrieb."],
+      ["h", "Danach nur so:"],
+      ["list", ["einvernehmlich (beide sind einverstanden)", "einseitig aus einem wichtigen Grund (§ 15 Abs. 3 bzw. 4)", "außerordentlich nach § 15a (Ende des 1. bzw. 2. Lehrjahres, mit eigenem Verfahren)"]],
+      ["warn", "Die Auflösung gilt nur SCHRIFTLICH. Ein minderjähriger Lehrling braucht für seine Auflösung die Zustimmung der Eltern (gesetzlicher Vertreter)."],
+      ["h", "Gründe für den Lehrberechtigten (§ 15 Abs. 3)"],
+      ["list", ["Diebstahl, Veruntreuung oder andere strafbare Handlung (Vertrauensunwürdigkeit) – oder mehr als 1 Monat Haft (U-Haft ausgenommen)", "Tätliche oder grobe Beleidigung / gefährliche Drohung gegen Chef oder Kollegen", "Pflichtverletzungen TROTZ wiederholter Ermahnung (BAG, Schulpflicht, Lehrvertrag)", "Betriebsgeheimnisse verraten, schädlicher Nebenjob, Arbeiten für andere ohne Erlaubnis", "Unbefugtes Verlassen des Lehrplatzes", "Unfähigkeit, den Beruf zu erlernen (nicht mehr behebbar in der Lehrzeit)", "Schwere Pflichtverletzung im Ausbildungsverbund"]],
+      ["h", "Gründe für den Lehrling (§ 15 Abs. 4)"],
+      ["list", ["Weitermachen ist ohne Schaden für die Gesundheit nicht möglich", "Lehrberechtigter/Ausbilder vernachlässigt Pflichten grob, misshandelt, beleidigt erheblich oder verleitet zu gesetzwidrigem Tun – oder schützt nicht davor", "Lehrberechtigter mehr als 1 Monat in Haft (ohne Stellvertreter/Ausbilder)", "Lehrberechtigter kann seine Pflichten dauerhaft nicht erfüllen", "Betrieb zieht in eine andere Gemeinde und der Weg ist unzumutbar (bzw. der Lehrling zieht um)", "Eltern brauchen ihn wegen geänderter Verhältnisse zur Unterstützung oder im eigenen Betrieb", "Der Lehrling gibt den Lehrberuf auf", "Ausbildungsverbund wird ohne Grund nicht vermittelt"]],
+      ["tip", "Faustregel: Der Chef darf bei schwerem FEHLVERHALTEN des Lehrlings auflösen, der Lehrling bei schlechter BEHANDLUNG, GESUNDHEIT, UMZUG/Familie oder wenn er den Beruf AUFGIBT."],
+    ],
+    q: [
+      ["Wie lange darf in der Probezeit (Normalfall) jederzeit aufgelöst werden?", ["3 Monate", "6 Monate", "1 Monat"], 0, "§ 15 Abs. 1: die ersten drei Monate."],
+      ["In welcher Form muss die Auflösung erfolgen?", ["Schriftlich", "Mündlich reicht", "Per Handschlag vor Zeugen"], 0, "§ 15 Abs. 2: nur schriftlich wirksam."],
+      ["Welcher Grund berechtigt den LEHRLING zur vorzeitigen Auflösung?", ["Er wird vom Ausbilder misshandelt", "Er hat ein Betriebsgeheimnis verraten", "Er verlässt unbefugt den Lehrplatz"], 0, "Misshandlung ist ein Grund nach Abs. 4 – die anderen sind Gründe für den Lehrberechtigten."],
+      ["Wann darf der Lehrberechtigte wegen Pflichtverletzungen auflösen?", ["Wenn sie trotz wiederholter Ermahnung weitergehen", "Schon beim ersten Zuspätkommen", "Nie"], 0, "Abs. 3 lit. c: trotz wiederholter Ermahnung."],
+      ["Was braucht ein minderjähriger Lehrling, wenn er selbst auflöst?", ["Die Zustimmung der Eltern", "Eine Genehmigung vom Gericht", "Die Zustimmung der Berufsschule"], 0, "Zustimmung des gesetzlichen Vertreters; ein Gericht ist nicht nötig."],
+    ] },
 ];
 
 export const SECTIONS_READ = [
   { id: "aet", e: "⚡", name: "AET" }, { id: "elektronik", e: "🔌", name: "Elektronik" },
-  { id: "install", e: "🏠", name: "Installation" }, { id: "mathe", e: "📐", name: "Mathe" }, { id: "awl", e: "💶", name: "AWL" },
+  { id: "install", e: "🏠", name: "Installation" }, { id: "mathe", e: "📐", name: "Mathe" }, { id: "awl", e: "💶", name: "AWL" }, { id: "pb", e: "🏛️", name: "Politische Bildung" },
 ];
 
 /** Gelesen-Status / Quiz-Ergebnis (pro Gerät) */

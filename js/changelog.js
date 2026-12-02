@@ -1,6 +1,7 @@
 // Update 10 F – 🖥️ System-Status › Was ist neu: ehrliche Liste aus der Versionsgeschichte (git log des Projekts), neueste zuerst.
 // Beim Veröffentlichen neuer Versionen hier oben ergänzen.
 export const CHANGELOG = [
+  { v: "20261202-1930", items: ["🏛️ Neu bei Lesen export const CHANGELOG = [ Verstehen: Politische Bildung – Duale Ausbildung, Pflichten von Lehrling und Lehrberechtigtem (§§ 9, 10 BAG) und vorzeitige Auflösung des Lehrverhältnisses (§ 15 BAG), mit Fragen zum Text", "🔀 Antworten bei den Fragen zum Text werden jetzt gemischt"] },
   { v: "20261202-1015", items: ["🤝 KI-Zugänge für Mitschüler (Schule → Lernen, nur für dich): Freischalten mit Ablaufdatum und Monatsbudget, +1 Monat verlängern, Verbrauch sehen", "🔒 Gäste bekommen nur die Lern-KI (Aufgaben, Formel-Foto, Mindmaps, Lesetexte, Stundenplan-Foto) – eigene Daten, kein Assistent, kein Zugriff auf deine Daten (vom Server erzwungen)"] },
   { v: "20261201-1030", items: ["📖 Lesen export const CHANGELOG = [ Verstehen (Schule → Lernen): 16 Grundlagen-Kapitel zu AET, Elektronik, Installation, Mathe und AWL – mit Formeln, Beispielen, Merke-Kästen und danach Fragen zum Text", "🔊 Vorlesen lassen, Schrift größer/kleiner, „Formeln dazu üben“ springt direkt in den Formel-Trainer", "🤖 Eigene Lesetexte: Thema eingeben, Claude schreibt einen Text mit Verständnisfragen (leicht/mittel/schwer)"] },
   { v: "20261124-1955", items: ["✏️ Rechnung markieren: Nach dem Foto ziehst du mit dem Finger einen Rahmen um deine Rechnung – nur dieser Ausschnitt wird geprüft (oder „Ganzes Foto“)"] },

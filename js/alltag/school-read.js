@@ -69,9 +69,10 @@ function reader(S, { title, bodyHTML, speakText, questions, onDone, extraHTML = 
             <div class="row">${next ? `<button type="button" class="btn primary" data-x="next">Nächstes Kapitel ›</button>` : ""}<button type="button" class="btn" data-x="again">Fragen nochmal</button></div></div>`;
           onDone(right, questions.length); return;
         }
-        const [q, ch, ans] = questions[qi];
+        const [q, ch] = questions[qi];
+        const order = ch.map((_, k) => k); for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; } // Antworten mischen
         quiz.innerHTML = `<div class="pr-prog"><span>Frage ${qi + 1}/${questions.length}</span><span>✅ ${right}</span></div>
-          <p class="pr-q">${esc(q)}</p><div class="pr-choices">${ch.map((c, k) => `<button type="button" class="pr-ch" data-ch="${k}">${esc(c)}</button>`).join("")}</div><div class="pr-fb" aria-live="polite"></div>`;
+          <p class="pr-q">${esc(q)}</p><div class="pr-choices">${order.map((k) => `<button type="button" class="pr-ch" data-ch="${k}">${esc(ch[k])}</button>`).join("")}</div><div class="pr-fb" aria-live="polite"></div>`;
         answered = false; quiz.scrollIntoView({ block: "start", behavior: "smooth" });
       };
       el.addEventListener("click", (e) => {
