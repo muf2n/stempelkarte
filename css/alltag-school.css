@@ -662,3 +662,9 @@ html.pm-open, html.pm-open body { overflow: hidden; }
 .rd-warn { padding: 10px 12px; border-radius: 12px; border-left: 4px solid #f59e0b; background: rgba(245,158,11,.14); }
 .rd-quiz { display: grid; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }
 .rd-more { gap: 8px; flex-wrap: wrap; }
+.kg { display: grid; gap: 12px; }
+.kg-g { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 12px; }
+.kg-g.off { opacity: .7; }
+.kg-tx { display: grid; gap: 3px; } .kg-tx small { opacity: .75; }
+.kg-bar { display: block; height: 6px; border-radius: 99px; background: rgba(127,127,127,.2); overflow: hidden; } .kg-bar i { display: block; height: 100%; background: var(--accent, #0e8a8a); }
+.kg-act { gap: 8px; } .kg-act .btn { width: auto; }

@@ -40,6 +40,13 @@ export function aiAvailable(snap = store.get()) {
 // Claude, Bank, Gmail laufen über den eigenen Server – der ist nur für das Konto des Besitzers eingerichtet.
 // Weitere Konten (z. B. Familie) nutzen die App ganz normal, nur ohne diese Server-Funktionen.
 export const OWNER_EMAIL = "lippa.florian@gmail.com";
+/** Lern-KI (Üben, Formel-Foto, Mindmaps, Lesetexte, Stundenplan-Foto): auch für freigeschaltete Gäste.
+ *  Ob ein Gast wirklich darf (Freischaltung, Ablaufdatum, Budget), entscheidet der Server. */
+export const LEARN_MODES = new Set(["lehrer", "stundenplan", "mindmap", "uebung", "pruefen", "lesen"]);
+export function learnAiAvailable(snap = store.get()) {
+  if (testHook()) return true;
+  return !!(snap && snap.mode && snap.mode !== "local");
+}
 export function isServerOwner(snap = store.get()) {
   const e = snap && snap.user && snap.user.email;
   return !e || String(e).toLowerCase() === OWNER_EMAIL;
@@ -83,7 +90,8 @@ export function moneyLockedNow() {
 export async function askClaude(messages, opts = {}) {
   const snap = store.get();
   const hook = testHook();
-  if (!aiAvailable(snap)) throw fail("local", isServerOwner(snap) ? "Claude braucht die Anmeldung mit Google – im lokalen Modus geht das nicht." : notOwnerText());
+  const learn = !!(opts.body && LEARN_MODES.has(opts.body.mode));
+  if (!(aiAvailable(snap) || (learn && learnAiAvailable(snap)))) throw fail("local", isServerOwner(snap) ? "Claude braucht die Anmeldung mit Google – im lokalen Modus geht das nicht." : notOwnerText());
   let token;
   if (hook) token = String(hook.token || "test");
   else {
@@ -120,7 +128,7 @@ export async function askClaude(messages, opts = {}) {
   }
   let data = null;
   try { data = await res.json(); } catch { /* leer */ }
-  if (!res.ok) throw fail("http", (data && (data.reply || data.error)) || STATUS_MSG[res.status] || "Fehler " + res.status);
+  if (!res.ok) throw fail(res.status === 403 ? "guest" : "http", (data && (data.reply || data.error)) || STATUS_MSG[res.status] || "Fehler " + res.status);
   return {
     reply: String((data && data.reply) || "(keine Antwort)"),
     actions: (data && Array.isArray(data.actions) && data.actions) || [],

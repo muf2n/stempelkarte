@@ -2,7 +2,7 @@
 // Daten: Sammlung school_practice ({ id, title, subject, tasks, stats, created }). Logik: school-practice-core.js.
 import { col, safeWrite, esc, subjectInputHTML, wireSubjectChips, armDelete } from "./school-core.js";
 import { newId } from "./db.js";
-import { askClaude, aiAvailable } from "./ai-client.js";
+import { askClaude, learnAiAvailable as aiAvailable } from "./ai-client.js";
 import { shrinkImage } from "./unterwegs-shared.js";
 import * as P from "./school-practice-core.js";
 import { photoBtnHTML, photoCheck } from "./school-photocheck.js";

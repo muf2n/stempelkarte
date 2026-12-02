@@ -2,7 +2,7 @@
 // Daten: Sammlung school_mindmaps ({ id, title, subject, nodes, updated }). Logik: mindmap-core.js.
 import { col, safeWrite, esc, dot, subjectColor, subjectInputHTML, wireSubjectChips, armDelete, emptyHTML } from "./school-core.js";
 import { newId } from "./db.js";
-import { askClaude, aiAvailable } from "./ai-client.js";
+import { askClaude, learnAiAvailable as aiAvailable } from "./ai-client.js";
 import { shrinkImage } from "./unterwegs-shared.js";
 import * as M from "./mindmap-core.js";
 

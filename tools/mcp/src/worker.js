@@ -9,7 +9,7 @@ import { handleBody, SERVER_INFO } from "./mcp.js";
 import { loadAccount, getAccessToken, resolveUid, DEFAULT_PROJECT } from "./google.js";
 import { Firestore } from "./firestore.js";
 import { Data } from "./data.js";
-import { handleChat } from "./chat.js";
+import { handleChat, handleGuests } from "./chat.js";
 import { handleBank, runBankCron } from "./bank.js";
 import { handleIcs } from "./ics.js";
 import { handleGmail, runGmailCron, GMAIL_CRON } from "./gmail.js";
@@ -103,6 +103,7 @@ export async function handle(request, env, { fetchImpl, now, ctx = null, log = (
   }
 
   if (path === "/chat") return handleChat(request, env, { fetchImpl, now: (now || (() => Date.now()))() });
+  if (path === "/ki-guests") return handleGuests(request, env, { fetchImpl, now: (now || (() => Date.now()))() });
   if (path.startsWith("/auth/")) return handleAuth(request, env, { fetchImpl, now: (now || (() => Date.now()))() });
   if (path === "/ics") return handleIcs(request, env, { fetchImpl, now: (now || (() => Date.now()))() });
   if (path.startsWith("/bank/")) return handleBank(request, env, { fetchImpl, now: (now || (() => Date.now()))() });

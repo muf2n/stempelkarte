@@ -1,6 +1,6 @@
 // 📷 Rechenweg auf Papier → Foto → Claude prüft. Das Foto bleibt nur im Arbeitsspeicher und wird danach verworfen (nie gespeichert).
 import { esc } from "./school-core.js";
-import { askClaude, aiAvailable } from "./ai-client.js";
+import { askClaude, learnAiAvailable as aiAvailable } from "./ai-client.js";
 import { shrinkImage } from "./unterwegs-shared.js";
 import { markArea } from "./photo-mark.js";
 

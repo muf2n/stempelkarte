@@ -55,11 +55,11 @@ async function setupChat({ script = [], env = {} } = {}) {
     return g.fetch(url, init);
   };
   const fullEnv = { FIREBASE_SERVICE_ACCOUNT: acc.json, STEMPEL_TOKEN: "x".repeat(32), FIREBASE_PROJECT_ID: PROJECT, STEMPEL_EMAIL: EMAIL, ANTHROPIC_API_KEY: "sk-ant-test", ALLOW_LOCALHOST_CORS: "1", ...env };
-  const post = async (body, { token, origin = ORIGIN, method = "POST" } = {}) => {
+  const post = async (body, { token, origin = ORIGIN, method = "POST", path = "/chat" } = {}) => {
     const headers = { "content-type": "application/json" };
     if (origin) headers.origin = origin;
     if (token !== null) headers.authorization = `Bearer ${token ?? (await idToken(fb, "k1"))}`;
-    const req = new Request("https://stempelkarte-mcp.example.workers.dev/chat", { method, headers, body: method === "POST" ? JSON.stringify(body) : undefined });
+    const req = new Request("https://stempelkarte-mcp.example.workers.dev" + path, { method, headers, body: method === "POST" ? JSON.stringify(body) : undefined });
     return handle(req, fullEnv, { fetchImpl, now: () => NOW, log: () => {} });
   };
   return { g, fb, other, calls, post, base: `users/${UID}`, jwks: () => jwksCalls };
@@ -167,7 +167,6 @@ test("ID-Token: fehlt, falsch signiert, abgelaufen, falsches aud/iss, fremde E-M
     await idToken(t.fb, "k1", { exp: Math.floor(NOW / 1000) - 1 }),
     await idToken(t.fb, "k1", { aud: "anderes-projekt" }),
     await idToken(t.fb, "k1", { iss: "https://securetoken.google.com/anderes" }),
-    await idToken(t.fb, "k1", { email: "fremd@gmail.com" }),
     await idToken(t.fb, "k1", { email_verified: false }),
     await idToken(t.fb, "k1", { sub: "" }),
   ];
@@ -838,4 +837,41 @@ test("Kalender im Systemprompt: Wochentage stimmen", async () => {
   assert.match(c, /letzte Woche: Mo 02\.11\., Di 03\.11\., Mi 04\.11\., Do 05\.11\., Fr 06\.11\., Sa 07\.11\., So 08\.11\./);
   assert.match(c, /diese Woche: Mo 09\.11\. \(heute\)/);
   assert.match(calendarLines("2026-11-15"), /diese Woche: .*So 15\.11\. \(heute\)/);
+});
+
+
+test("Gast-Zugang (Lern-KI): nur freigeschaltet, nur Lern-Modi, eigene Daten, Ablauf, Budget; Verwaltung nur Besitzer", async () => {
+  const t = await setupChat({ script: [end("Aufgabe 1 …"), end("Mindmap …")] });
+  const max = (over = {}) => idToken(t.fb, "k1", { email: "max@gmail.com", sub: "uid_max", user_id: "uid_max", ...over });
+  // unbekannt → 403, ohne Anthropic-Aufruf
+  assert.equal((await t.post({ ...msg("hi"), mode: "uebung" }, { token: await max() })).status, 403);
+  // Gast darf keine Zugänge verwalten
+  assert.equal((await t.post({ action: "set", email: "max@gmail.com", until: "2026-12-31" }, { token: await max(), path: "/ki-guests" })).status, 401);
+  // Besitzer schaltet frei
+  let r = await t.post({ action: "set", name: "Max", email: "Max@Gmail.com", until: "2026-12-04", capUsd: 2 }, { path: "/ki-guests" });
+  assert.equal(r.status, 200); let d = await r.json();
+  assert.equal(d.guests[0].email, "max@gmail.com"); assert.equal(d.guests[0].active, true); assert.equal(d.guests[0].seen, false);
+  assert.equal((await t.post({ action: "set", email: "lippa.florian@gmail.com", until: "2026-12-31" }, { path: "/ki-guests" })).status, 400);
+  // Lern-Modus geht, Daten landen beim Gast
+  r = await t.post({ ...msg("Übungsaufgaben Ohm"), mode: "uebung" }, { token: await max() });
+  assert.equal(r.status, 200);
+  assert.equal("tools" in t.calls[0].body, false, "Gäste bekommen keine Werkzeuge");
+  assert.ok(t.g.get("users/uid_max/meta/ai_usage"), "Verbrauch beim Gast");
+  // Assistent (text) gesperrt
+  r = await t.post({ ...msg("Wie viel hab ich diese Woche gearbeitet?") }, { token: await max() });
+  assert.equal(r.status, 403); assert.match((await r.json()).error, /Lern-KI/);
+  assert.equal(t.calls.length, 1);
+  // Verbrauch sichtbar für Besitzer
+  d = await (await t.post(null, { method: "GET", path: "/ki-guests" })).json();
+  assert.equal(d.guests[0].seen, true); assert.ok(d.guests[0].usedUsd >= 0);
+  // abgelaufen
+  await t.post({ action: "set", email: "max@gmail.com", until: "2026-11-01" }, { path: "/ki-guests" });
+  r = await t.post({ ...msg("Mindmap"), mode: "mindmap" }, { token: await max() });
+  assert.equal(r.status, 403); assert.match((await r.json()).error, /abgelaufen/);
+  // entfernen
+  await t.post({ action: "remove", email: "max@gmail.com" }, { path: "/ki-guests" });
+  d = await (await t.post(null, { method: "GET", path: "/ki-guests" })).json();
+  assert.equal(d.guests.length, 0);
+  // Besitzer weiterhin voll
+  assert.equal((await t.post({ ...msg("Erklär das"), mode: "mindmap" })).status, 200);
 });

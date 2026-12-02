@@ -2,7 +2,7 @@
 // Fertige Kapitel: lernstoff.js · Eigene Lesetexte von Claude: Sammlung school_reading.
 import { col, safeWrite, esc, armDelete } from "./school-core.js";
 import { newId } from "./db.js";
-import { askClaude, aiAvailable } from "./ai-client.js";
+import { askClaude, learnAiAvailable as aiAvailable } from "./ai-client.js";
 import * as L from "./lernstoff.js";
 import { runWith } from "./school-formula.js";
 

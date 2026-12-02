@@ -2,7 +2,7 @@
 // Baut auf den Berufsschul-Tagen aus den Einstellungen auf (settings.school: wöchentliche Tage + Blockschule):
 // Stunden an Tagen ohne Schule werden in der gewählten Woche blass angezeigt.
 import { col, safeWrite, esc, todayKey, addDays, mondayOf, dateOf, fmtDay, fmtDate, pad, toMin, fromMin, RE_DATE, prefs, savePrefs, abWeek, schoolDayLabel, hasSchoolSettings, subjectColor, subjectInputHTML, wireSubjectChips, emptyHTML, armDelete, abbr, PALETTE, WD, WD_LONG,  } from "./school-core.js";
-import { askClaude, aiAvailable } from "./ai-client.js";
+import { askClaude, learnAiAvailable as aiAvailable } from "./ai-client.js";
 import { shrinkImage } from "./unterwegs-shared.js";
 import { parsePlan, sameLesson, clashes, lessonsFromEvents, normalizePeriods } from "./school-photo-core.js";
 import * as FD from "../cal-feeds.js";

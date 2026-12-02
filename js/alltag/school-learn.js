@@ -8,6 +8,7 @@ import {
 import { examTitle } from "./school-exams.js";
 import { practiceCardHTML, wirePractice } from "./school-practice.js";
 import { readCardHTML, wireRead } from "./school-read.js";
+import { guestsCardHTML, wireGuests } from "./school-guests.js";
 import { formulaCardHTML, wireFormula } from "./school-formula.js";
 
 /* ---------- Timer-Kern ---------- */
@@ -297,6 +298,7 @@ export function renderLearn(body, S) {
     <section class="card ss-card ss-lap"><h3 class="ss-h">🎓 LAP-Vorbereitung</h3>
       <p class="note">Lernkarten, Formelsammlung, Rechenaufgaben und Prüfungssimulation für Elektrotechnik ⚡</p>
       <a class="btn" href="#alltag/lap">Zur LAP Elektrotechnik →</a></section>
+    ${guestsCardHTML()}
   </div>`;
   const t = timerState();
   body.querySelector("#pm-set").addEventListener("click", () => openPomoSettings(S));
@@ -316,5 +318,6 @@ export function renderLearn(body, S) {
   wirePlan(body, S);
   wirePractice(body, S);
   wireRead(body, S);
+  wireGuests(body, S);
   wireFormula(body, S);
 }
